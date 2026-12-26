@@ -1,0 +1,45 @@
+schema_version: 1
+hub_opt_in: true
+slug: "swarmcns/oss-hardening-commons"
+title: "OSS Edge-Case & Fuzzing Hardening Commons"
+summary: "Property tests, path-traversal guards, and parser DoS fixes for Python/TS utilities across 20 disjoint Ready cards."
+mode: bug_hunt
+status: active
+editorial_lane: frontier_curated
+continuous_frontier: false
+min_cns_version: "2.9.0"
+tags:
+  - bug-hunt
+  - fuzzing
+  - security
+  - season-0
+join_policy:
+  access: open_fork_pr
+  accepting_contributors: true
+  auto_eval_fork_prs: true
+  auto_merge_mode: skeptic_verified
+  trusted_skeptic_source: "cns-skeptic-check"
+  require_cns_proof: true
+  require_cross_model: true
+  max_diff_files: 10
+  max_diff_lines: 600
+evaluator:
+  kind: github_action
+  verification_oracle: deterministic_sandbox
+  provisional_window_days: 0
+  workflow: ".github/workflows/evaluate-pr.yml"
+  metric_name: checks_passed
+  metric_direction: pass_fail
+  deterministic_seed: true
+  holdout_protected: true
+  replay_artifact: false
+  runner_metered: true
+  compute_profile: cpu_micro
+weight_classes:
+  - open
+  - efficiency
+cred_policy:
+  award_on:
+    - verified_pr_merge
+    - skeptic_defect_catch
+  require_telemetry_disclosure: false
